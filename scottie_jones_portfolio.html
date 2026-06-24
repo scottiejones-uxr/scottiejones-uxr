@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scottie Jones — UX Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1a1a;
+      --ink-mid:   #5a5a5a;
+      --ink-soft:  #9a9a9a;
+      --paper:     #f9f8f5;
+      --paper-alt: #f2f0eb;
+      --rule:      #e2dfd8;
+      --teal:      #2a7d6f;
+      --teal-light:#d4ede9;
+      --teal-mid:  #a8d5ce;
+      --amber:     #c97a2a;
+
+      --display:  'DM Serif Display', Georgia, serif;
+      --body:     'Inter', system-ui, sans-serif;
+      --mono:     'JetBrains Mono', monospace;
+
+      --max: 860px;
+      --gutter: clamp(24px, 6vw, 80px);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249,248,245,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      padding: 16px var(--gutter);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-mid);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px var(--gutter); }
+    .inner { max-width: var(--max); margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 120px var(--gutter) 100px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--teal);
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 32px;
+      max-width: 760px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--ink-mid);
+      line-height: 1.65;
+      max-width: 580px;
+      margin-bottom: 48px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 52px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid var(--teal-mid);
+      border-radius: 3px;
+      padding: 5px 12px;
+      text-transform: uppercase;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #235f55; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 14px 28px;
+      border: 1.5px solid var(--teal);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+    /* ── RESEARCHER NOTE ── */
+    #note {
+      background: var(--paper-alt);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 72px var(--gutter);
+    }
+    .note-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .note-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-top: 6px;
+    }
+    .note-label span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--teal);
+      margin-top: 10px;
+    }
+    .note-body p {
+      font-size: 17px;
+      color: var(--ink-mid);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .note-body p:last-child { margin-bottom: 0; }
+    .note-body strong { color: var(--ink); font-weight: 600; }
+
+    /* ── SECTION HEADERS ── */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: 56px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── CASE STUDIES ── */
+    #work { border-bottom: 1px solid var(--rule); }
+    .case-study {
+      margin-bottom: 72px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .case-study:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .cs-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .cs-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+    .cs-badge.quant { background: #e8f4fd; color: #1a6a9a; border: 1px solid #b3d9f0; }
+    .cs-badge.qual  { background: #fef3e8; color: #a05a1a; border: 1px solid #f0cfa0; }
+    .cs-badge.live  { background: #e8f5f0; color: #1a7a55; border: 1px solid #a0d9c0; }
+    .cs-badge.in-progress { background: #f5f0ff; color: #6a3aaa; border: 1px solid #c8b0f0; }
+
+    .cs-title {
+      font-family: var(--display);
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .cs-sub {
+      font-size: 15px;
+      color: var(--teal);
+      font-weight: 500;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .cs-desc {
+      font-size: 16px;
+      color: var(--ink-mid);
+      line-height: 1.7;
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+    .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .cs-stat {
+      background: var(--paper);
+      padding: 20px 24px;
+    }
+    .cs-stat-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .cs-stat-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .cs-process {
+      display: flex;
+      gap: 0;
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+    .cs-step {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+    }
+    .cs-step-inner {
+      background: var(--teal-light);
+      border: 1px solid var(--teal-mid);
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+    .cs-step-arrow {
+      color: var(--ink-soft);
+      font-size: 14px;
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+    .cs-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--teal-mid);
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .cs-link:hover { color: #235f55; border-color: var(--teal); }
+    .cs-link-arrow { font-size: 16px; transition: transform 0.2s; }
+    .cs-link:hover .cs-link-arrow { transform: translateX(3px); }
+
+    /* ── SKILLS ── */
+    #skills {
+      background: var(--paper-alt);
+      border-bottom: 1px solid var(--rule);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .skill-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 28px 28px 24px;
+    }
+    .skill-card-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+    .skill-card h3 {
+      font-family: var(--display);
+      font-size: 20px;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .skill-card p {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-mid);
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 3px 10px;
+    }
+
+    /* ── BACKGROUND ── */
+    #background { border-bottom: 1px solid var(--rule); }
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--rule);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -29px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--teal);
+    }
+    .timeline-item.active .timeline-dot {
+      background: var(--teal);
+    }
+    .timeline-period {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .timeline-role {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .timeline-company {
+      font-size: 14px;
+      color: var(--teal);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.65;
+      max-width: 560px;
+    }
+    .transferable-note {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--amber);
+      background: #fef8f0;
+      border: 1px solid #f0d8b0;
+      border-radius: 3px;
+      padding: 3px 10px;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      text-align: center;
+      padding: 120px var(--gutter);
+    }
+    #contact .inner { max-width: 560px; }
+    #contact h2 {
+      margin-bottom: 20px;
+    }
+    #contact p {
+      font-size: 17px;
+      color: var(--ink-mid);
+      line-height: 1.65;
+      margin-bottom: 40px;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 24px var(--gutter);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .note-inner { grid-template-columns: 1fr; gap: 16px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .cs-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* ── SCROLL FADE IN ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-name">scottie jones</span>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="inner">
+      <p class="hero-eyebrow">UX Researcher</p>
+      <h1>Research that moves people from <em>confusion</em> to clarity.</h1>
+      <p class="hero-sub">
+        I study how people navigate complex systems — healthcare platforms, enterprise workflows, onboarding experiences — and translate what I find into decisions that shape better products.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Qualitative Interviews</span>
+        <span class="tag">Survey Design</span>
+        <span class="tag">Behavioral Analysis</span>
+        <span class="tag">B2B &amp; Healthcare</span>
+        <span class="tag">Insights to Strategy</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#work" class="btn-primary">View Case Studies</a>
+        <a href="mailto:scottiekiholm@gmail.com" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCHER NOTE -->
+  <div id="note">
+    <div class="note-inner">
+      <div class="note-label">
+        Researcher's Note
+        <span></span>
+      </div>
+      <div class="note-body fade-up">
+        <p>
+          My path to UX Research runs through <strong>marketing operations, campaign analytics, and instructional design</strong> — not a traditional HCI degree. I spent years understanding how people respond to complex systems: what makes a member activate a healthcare benefit, why a workflow automation gets abandoned halfway through, where an onboarding experience loses the person it was designed to help.
+        </p>
+        <p>
+          That's research. I've just been doing it with different job titles.
+        </p>
+        <p>
+          I bring <strong>5+ years of behavioral data analysis</strong> (Tableau, Qlik, Mixpanel), genuine fluency in B2B enterprise tools (including Smartsheet, which I've used as a practitioner), and a background in structured design processes (ADDIE framework) that maps directly onto rigorous research methodology. I'm now building formal UX research skills on top of that foundation — including Python for quantitative analysis.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Case Studies</h2>
+      </div>
+
+      <!-- CASE STUDY 1 -->
+      <div class="case-study fade-up">
+        <div class="cs-meta">
+          <span class="cs-badge quant">Quantitative</span>
+          <span class="cs-badge live">Live Study</span>
+        </div>
+        <h3 class="cs-title">Automation Setup Friction in Smartsheet</h3>
+        <p class="cs-sub">Where does the Workflow Builder lose its users — and why?</p>
+        <p class="cs-desc">
+          A cross-sectional survey study measuring friction across 8 specific steps of Smartsheet's Workflow Builder. Designed to identify which user segments struggle most, where abandonment occurs, and what the data implies for product and design decisions — moving from tactical findings to strategic recommendations.
+        </p>
+
+        <div class="cs-grid">
+          <div class="cs-stat">
+            <div class="cs-stat-label">Study Type</div>
+            <div class="cs-stat-value">Quantitative Survey</div>
+          </div>
+          <div class="cs-stat">
+            <div class="cs-stat-label">Target Sample</div>
+            <div class="cs-stat-value">30–40 Smartsheet Users</div>
+          </div>
+          <div class="cs-stat">
+            <div class="cs-stat-label">Domain</div>
+            <div class="cs-stat-value">B2B Enterprise SaaS</div>
+          </div>
+        </div>
+
+        <div class="cs-process">
+          <div class="cs-step">
+            <span class="cs-step-inner">Research Questions</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Survey Design</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Recruitment</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Data Analysis</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Findings</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Recommendations</span>
+          </div>
+        </div>
+
+        <a href="#" class="cs-link">
+          Read full case study <span class="cs-link-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- CASE STUDY 2 -->
+      <div class="case-study fade-up">
+        <div class="cs-meta">
+          <span class="cs-badge qual">Qualitative</span>
+          <span class="cs-badge in-progress">In Progress</span>
+        </div>
+        <h3 class="cs-title">Understanding Member Onboarding at 2nd.MD</h3>
+        <p class="cs-sub">What stops a member from accessing the care they're entitled to?</p>
+        <p class="cs-desc">
+          A semi-structured interview study exploring how new members experience onboarding on a B2B healthcare navigation platform. The study surfaces mental model misalignments, emotional friction points, and the specific moments that drive — or prevent — first consultation activation.
+        </p>
+
+        <div class="cs-grid">
+          <div class="cs-stat">
+            <div class="cs-stat-label">Study Type</div>
+            <div class="cs-stat-value">Qualitative Interviews</div>
+          </div>
+          <div class="cs-stat">
+            <div class="cs-stat-label">Participants</div>
+            <div class="cs-stat-value">5–7 Members</div>
+          </div>
+          <div class="cs-stat">
+            <div class="cs-stat-label">Domain</div>
+            <div class="cs-stat-value">B2B Healthcare Navigation</div>
+          </div>
+        </div>
+
+        <div class="cs-process">
+          <div class="cs-step">
+            <span class="cs-step-inner">Research Questions</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Interview Guide</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">5–7 Interviews</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Affinity Mapping</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Themes</span>
+            <span class="cs-step-arrow">→</span>
+          </div>
+          <div class="cs-step">
+            <span class="cs-step-inner">Implications</span>
+          </div>
+        </div>
+
+        <a href="#" class="cs-link">
+          Read full case study <span class="cs-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Research Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card fade-up">
+          <div class="skill-card-label">Qualitative Methods</div>
+          <h3>Listening at depth</h3>
+          <p>Semi-structured interviews, usability testing, contextual inquiry, think-aloud protocols, diary studies. Comfortable moderating emotionally complex sessions — including healthcare and benefits contexts.</p>
+          <div class="skill-pills">
+            <span class="pill">User Interviews</span>
+            <span class="pill">Usability Testing</span>
+            <span class="pill">Affinity Mapping</span>
+            <span class="pill">Thematic Coding</span>
+            <span class="pill">Dovetail</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-up">
+          <div class="skill-card-label">Quantitative Methods</div>
+          <h3>Measuring at scale</h3>
+          <p>Survey design, Likert analysis, behavioral data interpretation, segment comparison, cross-tabulation. Deep background in marketing analytics tools translates directly to quantitative research practice.</p>
+          <div class="skill-pills">
+            <span class="pill">Survey Design</span>
+            <span class="pill">Tableau</span>
+            <span class="pill">Mixpanel</span>
+            <span class="pill">Qlik</span>
+            <span class="pill">Typeform</span>
+            <span class="pill">Python (in progress)</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-up">
+          <div class="skill-card-label">Synthesis &amp; Communication</div>
+          <h3>From findings to decisions</h3>
+          <p>Translating research into recommendations that cross-functional teams can act on. Experience presenting to stakeholders including product managers, designers, and senior leadership.</p>
+          <div class="skill-pills">
+            <span class="pill">Research Reports</span>
+            <span class="pill">Stakeholder Presentations</span>
+            <span class="pill">Journey Mapping</span>
+            <span class="pill">Insight Prioritization</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-up">
+          <div class="skill-card-label">Domain Expertise</div>
+          <h3>B2B &amp; healthcare fluency</h3>
+          <p>Hands-on experience in enterprise SaaS (Smartsheet, Braze, Salesforce, HubSpot) and B2B healthcare navigation (2nd.MD, Accolade). Understands the constraints — and the stakes — in both spaces.</p>
+          <div class="skill-pills">
+            <span class="pill">Enterprise SaaS</span>
+            <span class="pill">Healthcare Navigation</span>
+            <span class="pill">Member Engagement</span>
+            <span class="pill">Benefits Platforms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKGROUND -->
+  <section id="background">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Background</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item active fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">2025 – Present</div>
+          <div class="timeline-role">Marketing Engagement Manager</div>
+          <div class="timeline-company">Accolade — Remote</div>
+          <p class="timeline-desc">
+            Led member engagement campaigns and analytics across a B2B healthcare navigation platform. Managed full Smartsheet team migration, architecting intake workflows and automation infrastructure. Behavioral analysis across Mixpanel, Qlik, and Tableau.
+          </p>
+          <span class="transferable-note">↳ UX parallel: behavioral analytics, systems design, B2B user empathy</span>
+        </div>
+
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Prior Role</div>
+          <div class="timeline-role">Marketing Engagement Specialist → Manager</div>
+          <div class="timeline-company">2nd.MD — Remote</div>
+          <p class="timeline-desc">
+            Produced end-to-end webinar programming and supported member onboarding and activation campaigns. Designed an AI-assisted new hire assessment program using ADDIE instructional design framework. Direct exposure to where and why members struggled to activate their benefit.
+          </p>
+          <span class="transferable-note">↳ UX parallel: end-to-end research execution, ADDIE methodology, onboarding experience</span>
+        </div>
+
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Earlier Career</div>
+          <div class="timeline-role">General Manager (Multiple Locations)</div>
+          <div class="timeline-company">Planet Fitness — Arizona</div>
+          <p class="timeline-desc">
+            Managed member experience, staff training, and operational performance across multiple locations. Developed a practitioner's instinct for what makes people show up — and what makes them disengage.
+          </p>
+          <span class="transferable-note">↳ UX parallel: member experience, behavioral motivation, training design</span>
+        </div>
+
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Education</div>
+          <div class="timeline-role">Bachelor of Business — Kinesiology</div>
+          <div class="timeline-company">Arizona State University</div>
+          <p class="timeline-desc">
+            Cross-disciplinary foundation in human behavior, systems thinking, and performance — a natural complement to human-centered research.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="inner">
+      <h2>Let's talk research.</h2>
+      <p>
+        I'm currently open to UX Researcher roles — particularly in B2B SaaS, enterprise tools, and healthcare. I work fully remote and bring a practitioner's perspective that most research candidates don't.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:scottiekiholm@gmail.com" class="btn-primary">scottiekiholm@gmail.com</a>
+        <a href="https://linkedin.com/in/scottiejones" target="_blank" class="btn-ghost">LinkedIn →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Scottie Jones — UX Researcher — 2026</p>
+    <p>Built intentionally. Updated as studies complete.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
